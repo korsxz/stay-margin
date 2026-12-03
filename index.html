@@ -2684,9 +2684,10 @@ function renderTurnkey() {
   }).join('');
   $('tkTable').innerHTML = '<thead><tr><th>방식</th><th class="r">건당</th><th class="r">실효율</th><th class="r">월 ' + turnkey.cases + '건</th></tr></thead><tbody>' + body + '</tbody>';
 
-  var maxFee = Math.max.apply(null, TK_MODES.map(function (m) { return tkFeeOf(m.k, turnkey.cost); }));
-  var ties = TK_MODES.filter(function (m) { return tkFeeOf(m.k, turnkey.cost) === maxFee; }).map(function (m) { return m.label; });
-  $('tkVerdict').textContent = '이 공사비(' + fmtShort(turnkey.cost) + ')에서 건당 수수료가 가장 큰 방식은 ' + ties.join(' = ') + ' · ' + fmtWon(maxFee) + '이에요.';
+  var fees = TK_MODES.map(function (m) { return tkFeeOf(m.k, turnkey.cost); });
+  var minFee = Math.min.apply(null, fees);
+  var maxFee = Math.max.apply(null, fees);
+  $('tkVerdict').textContent = '이 공사비에서 방식별 건당 수수료는 ' + fmtShort(minFee) + '~' + fmtShort(maxFee) + '. 지금 고른 방식은 ' + fmtShort(fee) + ' (' + eff.toFixed(1) + '%)이에요.';
 }
 
 function renderConsultAttach() {
