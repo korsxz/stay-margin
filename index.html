@@ -662,6 +662,44 @@
   }
   .pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
+  .data-card {
+    background: linear-gradient(180deg, var(--accent-soft), var(--card));
+    border: 1px solid var(--accent);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .data-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .data-badge {
+    background: var(--accent);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    padding: 3px 7px;
+    border-radius: 6px;
+  }
+  .data-title { font-size: 13.5px; font-weight: 700; }
+  .data-meta { font-size: 11.5px; color: var(--muted); line-height: 1.5; margin-top: 6px; }
+  .data-list { display: grid; gap: 4px; margin: 10px 0 12px; }
+  .data-row { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; }
+  .data-row .n { color: var(--text); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .data-row .p { color: var(--muted); white-space: nowrap; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11.5px; }
+  .data-btn {
+    width: 100%;
+    border: 0;
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 11px 12px;
+    border-radius: 11px;
+    cursor: pointer;
+  }
+  .data-btn:active { opacity: 0.85; }
+  .data-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
   .mk-result {
     margin-top: 16px;
     background: var(--card-2);
@@ -1128,6 +1166,19 @@
 
   <div id="panel-market" role="tabpanel" aria-labelledby="tabMarket" hidden>
 
+    <div class="data-card">
+      <div class="data-head">
+        <span class="data-badge">실데이터</span>
+        <span class="data-title">가산디지털단지역 1km 경쟁 숙소 5곳</span>
+      </div>
+      <div class="data-meta">
+        2026-12-03 23:30~24:00 조회 · Booking.com 표시가(세금 포함, 1박)<br>
+        평일 2026-12-08(화)~09(수) · 주말 2026-12-12(토)~13(일)
+      </div>
+      <div class="data-list" id="mkDataList"></div>
+      <button class="data-btn" id="mkLoadGasan" type="button">📍 이 데이터로 상권·경쟁 분석 채우기</button>
+    </div>
+
     <div class="card">
       <div class="card-title"><span>1. 상권·입지 체크</span><span class="field-sub">4개만 고르면 예상 가동률이 나와요</span></div>
 
@@ -1209,6 +1260,7 @@
 
     <div class="footnote">
       ※ 가동률 범위는 지역별 실데이터가 아니라 입력 조합에 따른 추정 가이드입니다. 경쟁 숙소 단가는 평일·주말 각각 0원을 넣은 곳을 빼고 평균을 냅니다.
+      가산디지털단지역 1km 데이터는 2026-12-03 23:30~24:00 Booking.com에서 조회한 표시가(1박·세금 포함·숙소별 대표 객실)이며, 실제 예약 시점에는 요금이 달라질 수 있습니다.
     </div>
 
   </div><!-- /panel-market -->
@@ -1855,7 +1907,24 @@ var MARKET_POS = [
   { k: 'premium', label: '프리미엄', adj: 0.15 }
 ];
 
-var COMP_TYPES = ['호스텔', '에어비앤비', '모텔'];
+var COMP_TYPES = ['호스텔', '게스트하우스', '에어비앤비', '모텔', '호텔'];
+
+/* 가산디지털단지역 1km 실제 조회값
+   2026-12-03 23:30~24:00 Booking.com 조회, 표시가(세금·기타 요금 포함, 1박)
+   평일 2026-12-08(화)~09(수) / 주말 2026-12-12(토)~13(일) */
+var GASAN_COMPS = [
+  { name: '호스텔 더 까미노', type: '호스텔', wd: 90288, we: 134096, room: '수페리어 더블', dist: '0.7km' },
+  { name: '무탈 스테이', type: '모텔', wd: 64793, we: 116326, room: '수페리어 더블', dist: '0.8km' },
+  { name: 'H 호텔 가산', type: '모텔', wd: 75616, we: 118824, room: '디럭스', dist: '0.5km' },
+  { name: '바모스 호텔', type: '호텔', wd: 90000, we: 125715, room: '스탠다드 더블', dist: '0.9km' },
+  { name: '스테이얼리맨션 가산', type: '게스트하우스', wd: 54900, we: 58500, room: '싱글 전용욕실', dist: '0.8km' }
+];
+
+function gasanComps() {
+  return GASAN_COMPS.map(function (c) {
+    return { name: c.name, type: c.type, wd: c.wd, we: c.we };
+  });
+}
 
 var market = null;
 
@@ -1864,11 +1933,7 @@ function esc(v) {
 }
 
 function defaultComps() {
-  return [
-    { name: '역앞 게스트하우스', type: '호스텔', wd: 32000, we: 45000 },
-    { name: '시내 원룸 에어비앤비', type: '에어비앤비', wd: 55000, we: 75000 },
-    { name: '터미널 앞 모텔', type: '모텔', wd: 45000, we: 60000 }
-  ];
+  return gasanComps();
 }
 
 function loadMarket() {
@@ -2154,6 +2219,23 @@ function initMarket() {
   });
 
   $('mkApplyBtn').addEventListener('click', applyMarketToSim);
+
+  $('mkDataList').innerHTML = GASAN_COMPS.map(function (c) {
+    return '<div class="data-row"><span class="n">' + esc(c.name) + ' · ' + esc(c.dist) + '</span>' +
+      '<span class="p">' + Math.round(c.wd / 1000) + 'k / ' + Math.round(c.we / 1000) + 'k</span></div>';
+  }).join('');
+
+  $('mkLoadGasan').addEventListener('click', function () {
+    market = { area: 'station', walk: 'mid', cond: 'normal', comp: 'mid', pos: 'market', comps: gasanComps() };
+    saveMarket();
+    renderPicks();
+    renderCompRows();
+    renderMarketResult();
+    renderMarketStats();
+    renderPositions();
+    renderApply();
+    toast('가산디지털단지역 1km 경쟁 숙소 5곳을 불러왔어요');
+  });
 
   renderPicks();
   renderCompRows();
