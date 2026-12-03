@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>숙소 창업 마진 시뮬레이터</title>
-<meta name="description" content="객실 타입·가동률·비용을 넣으면 월 매출, 월 순수익, 순수익률, 손익분기 가동률, 인테리어 회수기간을 바로 계산합니다. 후보 매물 비교와 링크 공유도 지원합니다.">
+<meta name="description" content="객실 타입·가동률·비용으로 월 매출과 순수익을 계산하고, 상권·입지 체크와 경쟁 숙소 단가 비교로 추천 가동률까지 잡아 줍니다.">
 <meta name="theme-color" content="#2563eb">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M13 31 32 15l19 16v18a3 3 0 0 1-3 3H16a3 3 0 0 1-3-3z' fill='%23ffffff'/%3E%3Crect x='27' y='36' width='10' height='16' rx='1.5' fill='%232563eb'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
@@ -598,6 +598,265 @@
     .stat-v { font-size: 14px; }
     .cmp-table { font-size: 12.5px; }
   }
+
+  /* ---------- tabs ---------- */
+  [hidden] { display: none !important; }
+  .tabbar {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 14px;
+  }
+  .tab {
+    flex: 1 1 0;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    padding: 10px 6px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+  }
+  .tab.active {
+    background: var(--card);
+    color: var(--text);
+    box-shadow: var(--shadow);
+  }
+  .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  @media (max-width: 390px) {
+    .tab { font-size: 12.5px; padding: 9px 4px; }
+  }
+
+  /* ---------- market tab ---------- */
+  .pick-group { margin-bottom: 14px; }
+  .pick-group:last-of-type { margin-bottom: 0; }
+  .pick-label { font-size: 13px; font-weight: 600; margin-bottom: 7px; }
+  .pick-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pick {
+    flex: 1 1 auto;
+    border: 1px solid var(--border);
+    background: var(--card-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 9px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
+  }
+  .pick.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  .mk-result {
+    margin-top: 16px;
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .mk-range-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .mk-range-head strong {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 13px;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .mk-gauge {
+    position: relative;
+    height: 10px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    margin: 10px 0 0;
+  }
+  .mk-gauge-fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, var(--amber), var(--accent));
+    border-radius: 999px;
+    transition: left 0.25s, width 0.25s;
+  }
+  .mk-gauge-mark {
+    position: absolute;
+    top: -4px;
+    width: 3px;
+    height: 18px;
+    border-radius: 2px;
+    background: var(--text);
+    transition: left 0.25s;
+  }
+  .mk-gauge-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    color: var(--muted);
+    margin-top: 7px;
+  }
+  .mk-rec { display: flex; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+  .mk-rec-num {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--accent);
+    letter-spacing: -0.03em;
+  }
+  .mk-rec-num span { font-size: 16px; margin-left: 1px; }
+  .mk-rec-label { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+  .mk-target {
+    margin-top: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .mk-target strong { color: var(--text); font-weight: 700; }
+  .mk-tips { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .mk-tips li {
+    position: relative;
+    padding-left: 15px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .mk-tips li::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 7px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .comp-item {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 8px;
+  }
+  .comp-top { display: flex; gap: 6px; align-items: center; }
+  .comp-top .room-input { background: var(--card); }
+  .comp-name { flex: 1 1 auto; min-width: 0; }
+  .comp-type { flex: 0 0 auto; width: 112px; }
+  .comp-rates { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+  .comp-rate {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 8px;
+    min-width: 0;
+  }
+  .comp-rate span { font-size: 11px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+  .comp-rate input {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: right;
+    outline: none;
+    padding: 0;
+  }
+  .mk-avg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .mk-avg .stat-box { padding: 9px 10px; }
+  .mk-avg .stat-v { font-size: 13.5px; }
+
+  .pos-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 8px; }
+  @media (min-width: 640px) { .pos-grid { grid-template-columns: repeat(3, 1fr); } }
+  .pos-btn {
+    display: grid;
+    gap: 1px;
+    text-align: left;
+    border: 1px solid var(--border);
+    background: var(--card-2);
+    color: var(--text);
+    font-family: inherit;
+    border-radius: 12px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: border-color 0.12s, background 0.12s;
+  }
+  .pos-btn.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+  .pos-name { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 700; }
+  .pos-adj { font-size: 11px; font-weight: 600; color: var(--muted); }
+  .pos-price {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 17px;
+    font-weight: 800;
+    margin-top: 3px;
+    letter-spacing: -0.02em;
+  }
+  .pos-sub { font-size: 11px; color: var(--muted); }
+
+  .mk-apply {
+    display: grid;
+    gap: 7px;
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .mk-apply-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .mk-apply-row b {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 13px;
+    color: var(--text);
+    text-align: right;
+  }
+  .mk-apply-row.hi b { color: var(--accent); }
+
+  @media (max-width: 480px) {
+    .comp-rate input { font-size: 16px; }
+    .mk-avg .stat-k { font-size: 10.5px; }
+    .mk-avg .stat-v { font-size: 12.5px; }
+  }
 </style>
 </head>
 <body>
@@ -605,12 +864,19 @@
   <header>
     <div>
       <h1>🏨 숙소 창업 마진 시뮬레이터</h1>
-      <div class="subtitle">객실 타입·가동률·비용으로 월 순수익과 회수기간을 바로 확인</div>
+      <div class="subtitle">객실·가동률·비용으로 수익을 계산하고, 상권·경쟁 단가까지 한 번에</div>
     </div>
     <div class="head-actions">
       <button class="btn-ghost" id="resetBtn" type="button">기본값으로 초기화</button>
     </div>
   </header>
+
+  <nav class="tabbar" role="tablist" aria-label="화면 전환">
+    <button class="tab active" id="tabMargin" type="button" role="tab" aria-selected="true" aria-controls="panel-margin">📊 마진 시뮬레이터</button>
+    <button class="tab" id="tabMarket" type="button" role="tab" aria-selected="false" aria-controls="panel-market">🔍 상권·경쟁 분석</button>
+  </nav>
+
+  <div id="panel-margin" role="tabpanel" aria-labelledby="tabMargin">
 
   <div class="presets" id="presets">
     <button class="preset-btn active" data-preset="hostel" type="button">호스텔·다객실 (기본)</button>
@@ -856,6 +1122,95 @@
     ※ 매출은 30일 기준, 주말(금·토) 8일 할증을 반영한 단순 추정입니다. 청소비는 판매 객실·박 ÷ 평균 숙박일수로 계산합니다. 보증금은 회수기간 계산에서 제외합니다.
     부가세를 켜면 매출(부가세 포함)에서 부가세 10% 상당액을 비용으로 빼며, 매입세액 공제·간이과세·면세 사업자는 반영되지 않습니다.
   </div>
+
+  </div><!-- /panel-margin -->
+
+  <div id="panel-market" role="tabpanel" aria-labelledby="tabMarket" hidden>
+
+    <div class="card">
+      <div class="card-title"><span>1. 상권·입지 체크</span><span class="field-sub">4개만 고르면 예상 가동률이 나와요</span></div>
+
+      <div class="pick-group">
+        <div class="pick-label">상권 성격</div>
+        <div class="pick-row" data-group="area">
+          <button class="pick" type="button" data-key="station">역세권·비즈니스</button>
+          <button class="pick" type="button" data-key="tourist">관광·외국인</button>
+          <button class="pick" type="button" data-key="campus">대학가·젊은층</button>
+          <button class="pick" type="button" data-key="residential">주거·단기출장</button>
+        </div>
+      </div>
+
+      <div class="pick-group">
+        <div class="pick-label">역 도보 거리</div>
+        <div class="pick-row" data-group="walk">
+          <button class="pick" type="button" data-key="near">3분 이내</button>
+          <button class="pick" type="button" data-key="mid">5~10분</button>
+          <button class="pick" type="button" data-key="far">10분 초과</button>
+        </div>
+      </div>
+
+      <div class="pick-group">
+        <div class="pick-label">시설 컨디션</div>
+        <div class="pick-row" data-group="cond">
+          <button class="pick" type="button" data-key="new">신축·올수리</button>
+          <button class="pick" type="button" data-key="normal">보통</button>
+          <button class="pick" type="button" data-key="old">노후</button>
+        </div>
+      </div>
+
+      <div class="pick-group">
+        <div class="pick-label">경쟁 밀집도</div>
+        <div class="pick-row" data-group="comp">
+          <button class="pick" type="button" data-key="low">여유</button>
+          <button class="pick" type="button" data-key="mid">보통</button>
+          <button class="pick" type="button" data-key="high">치열</button>
+        </div>
+      </div>
+
+      <div class="mk-result">
+        <div class="mk-range-head"><span>예상 가동률 범위 (비수기~성수기)</span><strong id="mkRangeText">-</strong></div>
+        <div class="mk-gauge"><div class="mk-gauge-fill" id="mkGaugeFill"></div><div class="mk-gauge-mark" id="mkGaugeMark"></div></div>
+        <div class="mk-gauge-labels"><span>비수기 0%</span><span>성수기 100%</span></div>
+        <div class="mk-rec">
+          <div class="mk-rec-num" id="mkRecOcc">-</div>
+          <div class="mk-rec-label">추천 가동률<br>계획은 이 수치로 잡으세요</div>
+        </div>
+        <div class="mk-target">🎯 핵심 타깃 · <strong id="mkTarget">-</strong></div>
+        <ul class="mk-tips" id="mkTips"></ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>2. 경쟁 숙소 단가 비교</span><span class="field-sub" id="mkCompCount"></span></div>
+      <div id="mkCompList"></div>
+      <button class="add-btn" id="mkAddComp" type="button">+ 경쟁 숙소 추가</button>
+
+      <div class="mk-avg">
+        <div class="stat-box"><div class="stat-k">평균 평일가</div><div class="stat-v" id="mkAvgWd">-</div></div>
+        <div class="stat-box"><div class="stat-k">평균 주말가</div><div class="stat-v" id="mkAvgWe">-</div></div>
+        <div class="stat-box"><div class="stat-k">평균 주말 할증률</div><div class="stat-v" id="mkAvgUp">-</div></div>
+      </div>
+
+      <div class="field" style="margin-top:16px;">
+        <div class="field-label">포지셔닝 추천 단가 <span class="field-sub">1박 · 평균 단가에서 조정</span></div>
+        <div class="pos-grid" id="mkPos"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">3. 마진 계산기 원클릭 연동</div>
+      <div class="mk-apply" id="mkApply"></div>
+      <div style="margin-top:12px;">
+        <button class="btn btn-block" id="mkApplyBtn" type="button">📊 이 분석값으로 마진 계산하기</button>
+      </div>
+      <div class="hint">선택한 포지셔닝 단가·추천 가동률·주말 할증이 마진 시뮬레이터에 채워지고 이동합니다. 객실이 여러 개면 비율을 유지한 채 단가를 맞춰요. 이후 수치는 마진 탭에서 자유롭게 고칠 수 있어요.</div>
+    </div>
+
+    <div class="footnote">
+      ※ 가동률 범위는 지역별 실데이터가 아니라 입력 조합에 따른 추정 가이드입니다. 경쟁 숙소 단가는 평일·주말 각각 0원을 넣은 곳을 빼고 평균을 냅니다.
+    </div>
+
+  </div><!-- /panel-market -->
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1452,6 +1807,361 @@ function sharedFromUrl() {
   }
 }
 
+/* ---------- 상권·경쟁 분석 탭 ---------- */
+
+var KEY_MARKET = 'stay_sim_market';
+
+var MARKET_AREAS = {
+  station: {
+    label: '역세권·비즈니스', low: 55, high: 80, target: '출장·비즈니스 여행자',
+    tip: '평일 수요가 강한 상권이에요. 주중 연박 할인·얼리 체크인·세탁 서비스로 출장객을 붙잡고, 주말은 단가를 올려 받으세요.'
+  },
+  tourist: {
+    label: '관광·외국인', low: 45, high: 88, target: '외국인·커플 관광객',
+    tip: '비수기와 성수기 차이가 큰 상권이에요. 영문 안내·셀프 체크인·짐 보관을 갖추고 성수기 단가를 과감히 올리세요.'
+  },
+  campus: {
+    label: '대학가·젊은층', low: 50, high: 78, target: '대학생·청년·행사 방문객',
+    tip: 'SNS 후기와 사진이 예약을 만드는 상권이에요. 행사·축제 기간엔 프리미엄, 평일엔 2인·소규모 단체 할인을 쓰세요.'
+  },
+  residential: {
+    label: '주거·단기출장', low: 58, high: 75, target: '장박 출장객·현장 근로자',
+    tip: '주방·세탁·주차를 강조하고 주 단위 장박 할인으로 공실을 줄이세요. 단가 인상보다 가동률이 유리해요.'
+  }
+};
+
+var MARKET_WALKS = {
+  near: { adj: 5, tip: '역 접근성이 무기예요. 숙소 이름과 제목에 역명을 넣으세요.' },
+  mid: { adj: 0 },
+  far: { adj: -6, tip: '역에서 먼 만큼 짐 배송·픽업 안내로 이동 부담을 덜어 주세요.' }
+};
+
+var MARKET_CONDS = {
+  new: { adj: 5, tip: '새 시설은 사진·영상으로 적극적으로 보여 주세요.' },
+  normal: { adj: 0 },
+  old: { adj: -7, tip: '사진 보정보다 침구·조명·욕실부터 손보세요. 작은 개선이 평가를 바꿔요.' }
+};
+
+var MARKET_DENSITY = {
+  low: { adj: 4, tip: '경쟁이 적어 단가를 조금 올려도 됩니다.' },
+  mid: { adj: 0 },
+  high: { adj: -6, tip: '같은 가격이면 응답 속도와 후기 수가 승부처예요.' }
+};
+
+var MARKET_POS = [
+  { k: 'value', label: '가성비 공략', adj: -0.10 },
+  { k: 'market', label: '시장 평균', adj: 0 },
+  { k: 'premium', label: '프리미엄', adj: 0.15 }
+];
+
+var COMP_TYPES = ['호스텔', '에어비앤비', '모텔'];
+
+var market = null;
+
+function esc(v) {
+  return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function defaultComps() {
+  return [
+    { name: '역앞 게스트하우스', type: '호스텔', wd: 32000, we: 45000 },
+    { name: '시내 원룸 에어비앤비', type: '에어비앤비', wd: 55000, we: 75000 },
+    { name: '터미널 앞 모텔', type: '모텔', wd: 45000, we: 60000 }
+  ];
+}
+
+function loadMarket() {
+  var m = { area: 'station', walk: 'mid', cond: 'normal', comp: 'mid', pos: 'market', comps: defaultComps() };
+  var raw = null;
+  try { raw = JSON.parse(localStorage.getItem(KEY_MARKET) || 'null'); } catch (e) { raw = null; }
+  if (raw && typeof raw === 'object') {
+    if (MARKET_AREAS[raw.area]) m.area = raw.area;
+    if (MARKET_WALKS[raw.walk]) m.walk = raw.walk;
+    if (MARKET_CONDS[raw.cond]) m.cond = raw.cond;
+    if (MARKET_DENSITY[raw.comp]) m.comp = raw.comp;
+    if (raw.pos === 'value' || raw.pos === 'market' || raw.pos === 'premium') m.pos = raw.pos;
+    if (Array.isArray(raw.comps)) {
+      m.comps = raw.comps.filter(function (c) { return c && typeof c === 'object'; }).map(function (c) {
+        return {
+          name: String(c.name || ''),
+          type: COMP_TYPES.indexOf(c.type) >= 0 ? c.type : '에어비앤비',
+          wd: Math.max(0, Number(c.wd) || 0),
+          we: Math.max(0, Number(c.we) || 0)
+        };
+      });
+    }
+  }
+  return m;
+}
+
+function saveMarket() {
+  try { localStorage.setItem(KEY_MARKET, JSON.stringify(market)); } catch (e) {}
+}
+
+function showTab(name) {
+  var isMargin = name !== 'market';
+  $('panel-margin').hidden = !isMargin;
+  $('panel-market').hidden = isMargin;
+  $('tabMargin').classList.toggle('active', isMargin);
+  $('tabMarket').classList.toggle('active', !isMargin);
+  $('tabMargin').setAttribute('aria-selected', isMargin ? 'true' : 'false');
+  $('tabMarket').setAttribute('aria-selected', isMargin ? 'false' : 'true');
+}
+
+function computeMarket() {
+  var a = MARKET_AREAS[market.area] || MARKET_AREAS.station;
+  var w = MARKET_WALKS[market.walk] || MARKET_WALKS.mid;
+  var c = MARKET_CONDS[market.cond] || MARKET_CONDS.normal;
+  var d = MARKET_DENSITY[market.comp] || MARKET_DENSITY.mid;
+  var adj = w.adj + c.adj + d.adj;
+  var low = Math.max(20, Math.min(88, a.low + adj));
+  var high = Math.max(low + 6, Math.min(96, a.high + adj));
+  var occ = Math.round(low + (high - low) * 0.45);
+  var tips = [a.tip];
+  if (w.tip) tips.push(w.tip);
+  if (c.tip) tips.push(c.tip);
+  if (d.tip) tips.push(d.tip);
+  return { low: low, high: high, occ: occ, target: a.target, tips: tips };
+}
+
+function compStats() {
+  var rows = (market && market.comps) || [];
+  var wdVals = [];
+  var weVals = [];
+  rows.forEach(function (r) {
+    var wd = Number(r.wd) || 0;
+    var we = Number(r.we) || 0;
+    if (wd > 0) wdVals.push(wd);
+    if (we > 0) weVals.push(we);
+  });
+  var avgWd = wdVals.length ? wdVals.reduce(function (a, b) { return a + b; }, 0) / wdVals.length : 0;
+  var avgWe = weVals.length ? weVals.reduce(function (a, b) { return a + b; }, 0) / weVals.length : 0;
+  var uplift = (avgWd > 0 && avgWe > 0) ? Math.max(0, Math.round((avgWe / avgWd - 1) * 100)) : null;
+  return { n: rows.length, avgWd: avgWd, avgWe: avgWe, uplift: uplift };
+}
+
+function roundTo1k(v) {
+  return Math.max(1000, Math.round(v / 1000) * 1000);
+}
+
+function posPrices(adj) {
+  var st = compStats();
+  if (!(st.avgWd > 0)) return null;
+  var f = 1 + adj;
+  return { wd: roundTo1k(st.avgWd * f), we: st.avgWe > 0 ? roundTo1k(st.avgWe * f) : 0 };
+}
+
+function posOf(k) {
+  for (var i = 0; i < MARKET_POS.length; i++) {
+    if (MARKET_POS[i].k === k) return MARKET_POS[i];
+  }
+  return MARKET_POS[1];
+}
+
+function weightAdr(s) {
+  var rooms = 0;
+  var daily = 0;
+  s.roomTypes.forEach(function (r) {
+    rooms += Number(r.count) || 0;
+    daily += (Number(r.count) || 0) * (Number(r.adr) || 0);
+  });
+  return rooms > 0 ? daily / rooms : 0;
+}
+
+function renderPicks() {
+  Array.prototype.forEach.call(document.querySelectorAll('#panel-market .pick-row'), function (row) {
+    var group = row.dataset.group;
+    Array.prototype.forEach.call(row.querySelectorAll('.pick'), function (btn) {
+      var on = market[group] === btn.dataset.key;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
+}
+
+function renderMarketResult() {
+  var r = computeMarket();
+  $('mkRangeText').textContent = r.low + '% ~ ' + r.high + '%';
+  $('mkGaugeFill').style.left = r.low + '%';
+  $('mkGaugeFill').style.width = (r.high - r.low) + '%';
+  $('mkGaugeMark').style.left = 'calc(' + r.occ + '% - 1.5px)';
+  $('mkRecOcc').innerHTML = r.occ + '<span>%</span>';
+  $('mkTarget').textContent = r.target;
+  $('mkTips').innerHTML = r.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+}
+
+function renderCompRows() {
+  var el = $('mkCompList');
+  var html = market.comps.map(function (c, i) {
+    var opts = COMP_TYPES.map(function (t) {
+      return '<option value="' + t + '"' + (c.type === t ? ' selected' : '') + '>' + t + '</option>';
+    }).join('');
+    return '<div class="comp-item" data-idx="' + i + '">' +
+      '<div class="comp-top">' +
+        '<input class="room-input comp-name" type="text" value="' + esc(c.name) + '" data-field="name" placeholder="경쟁 숙소명" aria-label="경쟁 숙소명">' +
+        '<select class="room-input comp-type" data-field="type" aria-label="숙소 유형">' + opts + '</select>' +
+        '<button class="del-room" type="button" data-del="' + i + '" aria-label="이 경쟁 숙소 삭제" title="삭제">×</button>' +
+      '</div>' +
+      '<div class="comp-rates">' +
+        '<label class="comp-rate"><span>평일</span><input type="number" inputmode="numeric" min="0" step="1000" value="' + (Number(c.wd) || 0) + '" data-field="wd" aria-label="평일 단가"></label>' +
+        '<label class="comp-rate"><span>주말</span><input type="number" inputmode="numeric" min="0" step="1000" value="' + (Number(c.we) || 0) + '" data-field="we" aria-label="주말 단가"></label>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+  el.innerHTML = html || '<div class="cmp-empty">경쟁 숙소를 하나 이상 넣으면 평균 단가와 포지셔닝을 계산해 드려요.</div>';
+  $('mkCompCount').textContent = market.comps.length ? market.comps.length + '곳' : '';
+
+  Array.prototype.forEach.call(el.querySelectorAll('.comp-item'), function (item) {
+    var idx = Number(item.dataset.idx);
+    Array.prototype.forEach.call(item.querySelectorAll('[data-field]'), function (inp) {
+      var evName = inp.tagName === 'SELECT' ? 'change' : 'input';
+      inp.addEventListener(evName, function () {
+        var f = inp.dataset.field;
+        market.comps[idx][f] = (f === 'name' || f === 'type') ? inp.value : (Number(inp.value) || 0);
+        saveMarket();
+        renderMarketStats();
+        renderPositions();
+        renderApply();
+      });
+    });
+    item.querySelector('[data-del]').addEventListener('click', function () {
+      market.comps.splice(idx, 1);
+      saveMarket();
+      renderCompRows();
+      renderMarketStats();
+      renderPositions();
+      renderApply();
+    });
+  });
+}
+
+function renderMarketStats() {
+  var st = compStats();
+  $('mkAvgWd').textContent = st.avgWd > 0 ? fmtWon(Math.round(st.avgWd)) : '-';
+  $('mkAvgWe').textContent = st.avgWe > 0 ? fmtWon(Math.round(st.avgWe)) : '-';
+  $('mkAvgUp').textContent = st.uplift === null ? '-' : '+' + st.uplift + '%';
+}
+
+function renderPositions() {
+  var wrap = $('mkPos');
+  wrap.innerHTML = MARKET_POS.map(function (p) {
+    var pr = posPrices(p.adj);
+    var on = market.pos === p.k;
+    return '<button class="pos-btn' + (on ? ' active' : '') + '" type="button" data-pos="' + p.k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+      '<span class="pos-name"><span>' + p.label + '</span><span class="pos-adj">' + (p.adj > 0 ? '+' : '') + Math.round(p.adj * 100) + '%</span></span>' +
+      '<span class="pos-price">' + (pr ? fmtWon(pr.wd) : '—') + '</span>' +
+      '<span class="pos-sub">' + (pr ? '평일 1박' + (pr.we ? ' · 주말 ' + fmtWon(pr.we) : '') : '경쟁 숙소를 넣어 주세요') + '</span>' +
+    '</button>';
+  }).join('');
+  Array.prototype.forEach.call(wrap.querySelectorAll('.pos-btn'), function (btn) {
+    btn.addEventListener('click', function () {
+      market.pos = btn.dataset.pos;
+      saveMarket();
+      renderPositions();
+      renderApply();
+    });
+  });
+}
+
+function renderApply() {
+  var r = computeMarket();
+  var st = compStats();
+  var p = posOf(market.pos);
+  var pr = posPrices(p.adj);
+  var weekend = (pr && pr.we && st.uplift !== null) ? fmtWon(pr.we) : '현재 값 유지';
+  var rows = [
+    { k: '추천 가동률', v: r.occ + '%', hi: true },
+    { k: '포지셔닝 단가 (평일)', v: pr ? fmtWon(pr.wd) : '현재 단가 유지', hi: true },
+    { k: '주말 단가 (예상)', v: weekend },
+    { k: '주말 할증', v: st.uplift === null ? '현재 값 유지' : '+' + st.uplift + '%' },
+    { k: '포지셔닝', v: p.label + ' (' + (p.adj > 0 ? '+' : '') + Math.round(p.adj * 100) + '%)' }
+  ];
+  $('mkApply').innerHTML = rows.map(function (row) {
+    return '<div class="mk-apply-row' + (row.hi ? ' hi' : '') + '"><span>' + row.k + '</span><b>' + row.v + '</b></div>';
+  }).join('');
+}
+
+function applyMarketToSim() {
+  var r = computeMarket();
+  var st = compStats();
+  var p = posOf(market.pos);
+  var pr = posPrices(p.adj);
+  var s = readState();
+  var priceNote = '';
+
+  if (pr) {
+    if (s.roomTypes.length === 1) {
+      /* 객실이 하나면 대표 단가를 그대로 반영 */
+      s.roomTypes[0].adr = pr.wd;
+    } else {
+      /* 여러 객실이면 기존 단가 비율을 유지한 채 가중평균을 목표가에 맞춘다 */
+      var cur = weightAdr(s);
+      if (cur > 0) {
+        var f = pr.wd / cur;
+        s.roomTypes = s.roomTypes.map(function (rt) {
+          return {
+            name: rt.name,
+            count: Number(rt.count) || 0,
+            adr: Math.max(1000, Math.round((Number(rt.adr) || 0) * f / 1000) * 1000)
+          };
+        });
+      } else {
+        s.roomTypes[0].adr = pr.wd;
+      }
+    }
+    priceNote = ' · 평일 ' + fmtWon(pr.wd);
+  }
+
+  s.occ = r.occ;
+  if (st.uplift !== null) s.wkndBoost = Math.min(150, st.uplift);
+
+  writeState(s);
+  setPresetActive(null);
+  $('linkBanner').hidden = true;
+  showTab('margin');
+  if (window.scrollTo) window.scrollTo({ top: 0, behavior: 'smooth' });
+  toast('마진 시뮬레이터에 반영했어요 · 가동률 ' + r.occ + '%' +
+    (st.uplift !== null ? ' · 주말 +' + st.uplift + '%' : '') + priceNote);
+}
+
+function initMarket() {
+  market = loadMarket();
+
+  $('tabMargin').addEventListener('click', function () { showTab('margin'); });
+  $('tabMarket').addEventListener('click', function () { showTab('market'); });
+
+  Array.prototype.forEach.call(document.querySelectorAll('#panel-market .pick-row'), function (row) {
+    var group = row.dataset.group;
+    Array.prototype.forEach.call(row.querySelectorAll('.pick'), function (btn) {
+      btn.addEventListener('click', function () {
+        market[group] = btn.dataset.key;
+        saveMarket();
+        renderPicks();
+        renderMarketResult();
+        renderApply();
+      });
+    });
+  });
+
+  $('mkAddComp').addEventListener('click', function () {
+    market.comps.push({ name: '경쟁 숙소 ' + (market.comps.length + 1), type: '에어비앤비', wd: 0, we: 0 });
+    saveMarket();
+    renderCompRows();
+    renderMarketStats();
+    renderPositions();
+    renderApply();
+  });
+
+  $('mkApplyBtn').addEventListener('click', applyMarketToSim);
+
+  renderPicks();
+  renderCompRows();
+  renderMarketResult();
+  renderMarketStats();
+  renderPositions();
+  renderApply();
+}
+
 /* ---------- presets / reset ---------- */
 
 function setPresetActive(name) {
@@ -1605,6 +2315,8 @@ $('bannerClose').addEventListener('click', function () { $('linkBanner').hidden 
 
   renderSaved();
   renderCompare();
+
+  initMarket();
 })();
 </script>
 <script>
