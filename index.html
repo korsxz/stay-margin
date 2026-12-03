@@ -632,8 +632,11 @@
     box-shadow: var(--shadow);
   }
   .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-  @media (max-width: 390px) {
-    .tab { font-size: 12.5px; padding: 9px 4px; }
+  @media (max-width: 420px) {
+    .tab { font-size: 12px; padding: 9px 2px; }
+  }
+  @media (max-width: 340px) {
+    .tab { font-size: 11px; padding: 8px 1px; letter-spacing: -0.03em; }
   }
 
   /* ---------- market tab ---------- */
@@ -896,6 +899,142 @@
     .mk-avg .stat-k { font-size: 10.5px; }
     .mk-avg .stat-v { font-size: 12.5px; }
   }
+
+  /* ---------- partner tab ---------- */
+  .pt-intro { font-size: 12.5px; color: var(--muted); margin: -4px 0 12px; line-height: 1.55; }
+  .pt-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  @media (min-width: 620px) { .pt-grid { grid-template-columns: 1fr 1fr; } }
+  .pt-card {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: 1px solid var(--border);
+    background: var(--card-2);
+    color: var(--text);
+    font-family: inherit;
+    border-radius: 14px;
+    padding: 12px 13px;
+    cursor: pointer;
+    transition: border-color 0.12s, background 0.12s, box-shadow 0.12s;
+  }
+  .pt-card:active { transform: translateY(1px); }
+  .pt-card.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+  .pt-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pt-head { display: flex; align-items: center; gap: 8px; }
+  .pt-ico { font-size: 19px; line-height: 1; }
+  .pt-name { font-size: 13.5px; font-weight: 700; flex: 1 1 auto; }
+  .pt-tick {
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    flex: 0 0 auto;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: transparent;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pt-card.active .pt-tick { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .pt-desc { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.5; margin-top: 7px; }
+  .pt-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
+  .pt-tag {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px 6px;
+  }
+  .pt-card.active .pt-tag { color: var(--accent); border-color: var(--accent); }
+  .pt-sum {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    padding-top: 11px;
+    border-top: 1px dashed var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .pt-sum b { color: var(--accent); font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; }
+
+  .tk-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  @media (min-width: 820px) { .tk-grid { grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; } }
+  .tk-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tk-opt {
+    flex: 1 1 45%;
+    min-width: 0;
+    border: 1px solid var(--border);
+    background: var(--card-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 8px;
+    border-radius: 10px;
+    cursor: pointer;
+    line-height: 1.25;
+    text-align: center;
+  }
+  .tk-opt small { display: block; font-size: 10.5px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+  .tk-opt.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .tk-opt.active small { color: var(--accent); }
+  .tk-opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tk-hero { background: var(--green-soft); border: 1px solid var(--green); border-radius: 14px; padding: 13px 14px; }
+  .tk-big-k { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .tk-big {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin-top: 2px;
+  }
+  .tk-big.pos { color: var(--green); }
+  .tk-big.neg { color: var(--red); }
+  .tk-table { margin-top: 8px; font-size: 12px; min-width: 320px; }
+  .tk-table th, .tk-table td { padding: 6px 4px; }
+  .tk-table td.r, .tk-table th.r { text-align: right; font-family: "JetBrains Mono", ui-monospace, monospace; }
+  .tk-table tr.cur td { background: var(--accent-soft); }
+  .tk-table tr.cur td:first-child { border-radius: 6px 0 0 6px; color: var(--accent); font-weight: 700; }
+  .tk-table tr.cur td:last-child { border-radius: 0 6px 6px 0; }
+  .tk-tips { margin-top: 14px; }
+
+  .cf-label { font-size: 12px; font-weight: 600; color: var(--muted); margin: 0 0 5px; }
+  .cf-input, .cf-area {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--card-2);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+    line-height: 1.45;
+  }
+  .cf-input:focus, .cf-area:focus { border-color: var(--accent); }
+  .cf-area { min-height: 62px; resize: vertical; }
+  .cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 11px; }
+  @media (max-width: 460px) { .cf-row { grid-template-columns: 1fr; gap: 11px; } }
+  .cf-attach { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; margin: 3px 0 12px; }
+  .cf-attach-t { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; margin-bottom: 7px; }
+  .cf-attach-t em { font-style: normal; font-size: 10.5px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 6px; border-radius: 5px; }
+  .cf-attach ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .cf-attach li { font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+  .cf-attach li b { color: var(--text); font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; }
+  .actions a.btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+  @media (max-width: 480px) {
+    .cf-input, .cf-area { font-size: 16px; }
+    .tk-big { font-size: 26px; }
+  }
 </style>
 </head>
 <body>
@@ -911,8 +1050,9 @@
   </header>
 
   <nav class="tabbar" role="tablist" aria-label="화면 전환">
-    <button class="tab active" id="tabMargin" type="button" role="tab" aria-selected="true" aria-controls="panel-margin">📊 마진 시뮬레이터</button>
-    <button class="tab" id="tabMarket" type="button" role="tab" aria-selected="false" aria-controls="panel-market">🔍 상권·경쟁 분석</button>
+    <button class="tab active" id="tabMargin" type="button" role="tab" aria-selected="true" aria-controls="panel-margin">📊 마진 계산</button>
+    <button class="tab" id="tabMarket" type="button" role="tab" aria-selected="false" aria-controls="panel-market">🔍 상권 분석</button>
+    <button class="tab" id="tabPartner" type="button" role="tab" aria-selected="false" aria-controls="panel-partner">💼 제휴·턴키</button>
   </nav>
 
   <div id="panel-margin" role="tabpanel" aria-labelledby="tabMargin">
@@ -1264,6 +1404,128 @@
     </div>
 
   </div><!-- /panel-market -->
+
+  <div id="panel-partner" role="tabpanel" aria-labelledby="tabPartner" hidden>
+
+    <div class="card">
+      <div class="card-title"><span>1. 창업 원스톱 제휴</span><span class="field-sub">복수 선택</span></div>
+      <div class="pt-intro">매물부터 인허가·시공까지 한 번에 맡길 수 있게, 창업자에게 필요한 제휴를 묶어 드립니다. 고른 항목은 아래 상담 요청서에 자동으로 들어가요.</div>
+      <div class="pt-grid" id="ptGrid"></div>
+      <div class="pt-sum">
+        <span>선택 <b id="ptCount">0</b> / 4 <span id="ptFlow"></span></span>
+        <button class="btn-ghost" id="ptClear" type="button">선택 초기화</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>2. 턴키 대행 수익 계산기</span><span class="field-sub">운영자용 시뮬레이션</span></div>
+      <div class="pt-intro">내가 발주처를 만나 실사·견적·공정 관리까지 맡을 때, 수수료를 어떻게 잡으면 얼마가 남는지 비교합니다. 값을 누르면 바로 계산돼요.</div>
+
+      <div class="tk-grid">
+        <div>
+          <div class="field">
+            <div class="field-head">
+              <span class="field-label">예상 공사비 <span class="field-sub">인테리어·집기 포함</span></span>
+              <span class="num-wrap"><input class="num-input" id="tkCost" type="number" step="1000000" min="0" aria-label="예상 공사비"><span class="unit">원</span></span>
+            </div>
+            <div class="chip-row" id="tkCostChips">
+              <button class="chip" type="button" data-cost="20000000">2,000만</button>
+              <button class="chip" type="button" data-cost="30000000">3,000만</button>
+              <button class="chip" type="button" data-cost="40000000">4,000만</button>
+              <button class="chip" type="button" data-cost="50000000">5,000만</button>
+              <button class="chip" type="button" data-cost="60000000">6,000만</button>
+            </div>
+            <input type="range" id="tkCostRange" min="10000000" max="100000000" step="1000000" aria-label="예상 공사비 슬라이더" style="margin-top:9px;">
+          </div>
+
+          <div class="field">
+            <div class="field-head"><span class="field-label">수수료 방식</span></div>
+            <div class="tk-seg" id="tkModes"></div>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><span class="field-label">월 예상 건수</span></div>
+            <div class="tk-seg" id="tkCases"></div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <span class="field-label">건당 실비 <span class="field-sub">현장 방문·견적·교통</span></span>
+              <span class="num-wrap"><input class="num-input" id="tkMisc" type="number" step="100000" min="0" aria-label="건당 실비"><span class="unit">원</span></span>
+            </div>
+            <div class="hint" style="margin-top:4px;">건당 순수익 = 수수료 − 실비. 내 시간·차량 비용도 여기에 넣어 보세요.</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="tk-hero">
+            <div class="tk-big-k">월 예상 부가수익 (순수익 기준)</div>
+            <div class="tk-big pos" id="tkMonthly">0원</div>
+            <div class="hint" id="tkBigSub" style="margin-top:6px;"></div>
+          </div>
+
+          <div class="mk-apply" id="tkRows" style="margin-top:12px;"></div>
+
+          <div class="cmp-scroll">
+            <table class="tk-table" id="tkTable"></table>
+          </div>
+          <div class="hint" id="tkVerdict"></div>
+        </div>
+      </div>
+
+      <ul class="mk-tips tk-tips">
+        <li><b>정액제</b>는 “공사비와 별도로 300만 원”이라고 한 줄로 설명돼 발주처가 이해하기 쉬워요. 2,000만 원대 소규모 공사에선 비율제(10% = 200만)보다 유리합니다.</li>
+        <li><b>비율제</b>는 공사 규모가 커질수록 수익이 따라 커져요. 다만 “공사비를 키우려는 것 아니냐”는 오해를 막으려면 견적 3곳 비교와 공사비 내역 공개를 같이 해 주세요.</li>
+        <li>3,000만 원은 정액 300만과 10%가 만나는 지점이에요. 여기에 “기본 300만 + 3,000만 초과분 10%” 하이브리드를 얹으면 소규모에선 안전하고 대형은 수익을 따라갑니다.</li>
+        <li>월 2~3건은 견적·상담 단계 건수를 포함한 수치로 보세요. 실제 턴키 1건은 현장 실사·견적·공정 관리에 몇 주가 걸립니다.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>3. 제휴·턴키 상담 요청서</span><span class="field-sub">창업자 리드 수집 프로토타입</span></div>
+      <div class="pt-intro">창업자에게 받을 내용을 적고, 지금 화면의 마진·상권 분석을 붙여서 보냅니다. 적은 내용은 이 기기에 자동 저장돼요.</div>
+
+      <div class="cf-row">
+        <div>
+          <div class="cf-label">희망 지역</div>
+          <input class="cf-input" id="cfArea" type="text" placeholder="예: 가산디지털단지역 1km 이내">
+        </div>
+        <div>
+          <div class="cf-label">예산대</div>
+          <div class="chip-row" id="cfBudget" style="margin-top:0;"></div>
+        </div>
+      </div>
+
+      <div class="cf-row">
+        <div>
+          <div class="cf-label">연락처</div>
+          <input class="cf-input" id="cfContact" type="text" placeholder="010-0000-0000 또는 오픈채팅 닉네임">
+        </div>
+        <div>
+          <div class="cf-label">메모 <span class="field-sub">매물·일정·특이사항</span></div>
+          <input class="cf-input" id="cfMemo" type="text" placeholder="예: 2층 전체, 주차 3대, 다다음 주 계약 예정">
+        </div>
+      </div>
+
+      <div class="cf-attach">
+        <div class="cf-attach-t"><span>자동 첨부 · 지금 화면 기준</span><em>마진 + 상권</em></div>
+        <ul id="cfAttach"></ul>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-block" id="copyConsultBtn" type="button">📋 상담 요청서 복사</button>
+        <a class="btn btn-outline btn-block" id="consultLinkBtn" href="#" hidden target="_blank" rel="noopener">💬 상담 폼 열기</a>
+      </div>
+      <div class="hint">복사한 요청서를 카톡·문자로 보내면 상담이 시작돼요. 오픈채팅·구글폼 주소를 연결하면 이 화면에서 바로 접수됩니다.</div>
+      <textarea class="manual-text" id="consultOut" hidden readonly aria-label="복사할 상담 요청서"></textarea>
+    </div>
+
+    <div class="footnote">
+      ※ 턴키 수익 계산은 입력한 가정값 기준의 단순 시뮬레이션이며 세금·부가세·인건비·하자보수는 반영하지 않았습니다.
+      상담 요청서는 이 기기(브라우저)에만 저장되고 자동으로 전송되지는 않아요. 마진·상권 값은 시뮬레이터의 추정치입니다.
+    </div>
+
+  </div><!-- /panel-partner -->
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1757,8 +2019,8 @@ function legacyCopy(text) {
   return ok;
 }
 
-function showManual(text) {
-  var m = $('manualText');
+function showManual(text, id) {
+  var m = $(id || 'manualText');
   if (!m) return;
   m.hidden = false;
   m.value = text;
@@ -1965,13 +2227,16 @@ function saveMarket() {
 }
 
 function showTab(name) {
-  var isMargin = name !== 'market';
-  $('panel-margin').hidden = !isMargin;
-  $('panel-market').hidden = isMargin;
-  $('tabMargin').classList.toggle('active', isMargin);
-  $('tabMarket').classList.toggle('active', !isMargin);
-  $('tabMargin').setAttribute('aria-selected', isMargin ? 'true' : 'false');
-  $('tabMarket').setAttribute('aria-selected', isMargin ? 'false' : 'true');
+  if (name !== 'market' && name !== 'partner') name = 'margin';
+  $('panel-margin').hidden = name !== 'margin';
+  $('panel-market').hidden = name !== 'market';
+  $('panel-partner').hidden = name !== 'partner';
+  [['tabMargin', 'margin'], ['tabMarket', 'market'], ['tabPartner', 'partner']].forEach(function (p) {
+    var on = name === p[1];
+    $(p[0]).classList.toggle('active', on);
+    $(p[0]).setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  if (name === 'partner') renderConsultAttach();
 }
 
 function computeMarket() {
@@ -2245,6 +2510,360 @@ function initMarket() {
   renderApply();
 }
 
+/* ---------- 제휴·턴키 탭 ---------- */
+
+/* 실제 오픈채팅방·구글폼 주소를 넣으면 상담 폼 열기 버튼이 나타납니다.
+   예: var CONSULT_LINK = 'https://open.kakao.com/o/abcd1234'; */
+var CONSULT_LINK = '';
+
+var KEY_PARTNERS = 'stay_sim_partners';
+var KEY_TURNKEY = 'stay_sim_turnkey';
+var KEY_CONSULT = 'stay_sim_consult';
+
+var PARTNERS = [
+  { k: 'realty', ico: '🏢', name: '숙소 가능 부동산',
+    desc: '숙박업·에어비앤비가 가능한 매물과 전대·임대 조건을 먼저 검토합니다.',
+    tags: ['용도·전대 가능 여부', '보증금·권리금 협상', '임대차 특약 검토'] },
+  { k: 'arch', ico: '📐', name: '건축사사무소',
+    desc: '용도변경·소방법·인허가를 계약 전에 미리 걸러 냅니다.',
+    tags: ['용도변경 가능성', '숙박업 신고 요건', '소방·피난 기준'] },
+  { k: 'interior', ico: '🎨', name: '인테리어 업체',
+    desc: '객실 구성과 수량을 수익에 맞춰 잡고 3,000만 원대 시공 견적을 냅니다.',
+    tags: ['객실 배치·수량 설계', '욕실·방음·침구', '3,000만 원대 시공'] },
+  { k: 'turnkey', ico: '🛠️', name: '턴키 시공·오픈 대행',
+    desc: '매물 컨디션 점검부터 공사·세팅까지 한 곳에서 맡아 진행합니다.',
+    tags: ['현장 실사·견적 비교', '공정·일정 관리', '오픈 세팅까지'] }
+];
+
+var BUDGETS = ['1억 미만', '1~2억', '2~3억', '3억 이상'];
+
+var TK_MODES = [
+  { k: 'flat300', label: '정액 300만' },
+  { k: 'flat500', label: '정액 500만' },
+  { k: 'pct10', label: '공사비 10%' },
+  { k: 'pct15', label: '공사비 15%' }
+];
+
+var MWALK_LABEL = { near: '역 도보 3분 이내', mid: '역 도보 5~10분', far: '역 도보 10분 초과' };
+var MCOND_LABEL = { new: '신축·올수리', normal: '시설 보통', old: '노후' };
+var MDENS_LABEL = { low: '경쟁 여유', mid: '경쟁 보통', high: '경쟁 치열' };
+
+var partnerSel = {};
+var turnkey = { cost: 30000000, mode: 'flat300', cases: 1, misc: 300000 };
+var consult = { area: '가산디지털단지역 1km 이내', budget: '1~2억', contact: '', memo: '' };
+
+function tkFeeOf(mode, cost) {
+  if (mode === 'flat500') return 5000000;
+  if (mode === 'pct10') return Math.round(cost * 0.1);
+  if (mode === 'pct15') return Math.round(cost * 0.15);
+  return 3000000;
+}
+
+function loadPartnerState() {
+  try {
+    var p = JSON.parse(localStorage.getItem(KEY_PARTNERS) || 'null');
+    if (p && typeof p === 'object') {
+      PARTNERS.forEach(function (x) { if (p[x.k]) partnerSel[x.k] = true; });
+    }
+  } catch (e) {}
+  try {
+    var t = JSON.parse(localStorage.getItem(KEY_TURNKEY) || 'null');
+    if (t && typeof t === 'object') {
+      if (isFinite(Number(t.cost))) turnkey.cost = Math.max(0, Math.round(Number(t.cost)));
+      if (t.mode && TK_MODES.some(function (m) { return m.k === t.mode; })) turnkey.mode = t.mode;
+      var n = Number(t.cases);
+      turnkey.cases = (n === 2 || n === 3) ? n : 1;
+      if (isFinite(Number(t.misc))) turnkey.misc = Math.max(0, Math.round(Number(t.misc)));
+    }
+  } catch (e) {}
+  try {
+    var c = JSON.parse(localStorage.getItem(KEY_CONSULT) || 'null');
+    if (c && typeof c === 'object') {
+      ['area', 'budget', 'contact', 'memo'].forEach(function (k) {
+        if (typeof c[k] === 'string') consult[k] = c[k];
+      });
+    }
+  } catch (e) {}
+  if (BUDGETS.indexOf(consult.budget) === -1) consult.budget = BUDGETS[1];
+}
+
+function savePartners() {
+  try { localStorage.setItem(KEY_PARTNERS, JSON.stringify(partnerSel)); } catch (e) {}
+}
+
+function saveTurnkey() {
+  try { localStorage.setItem(KEY_TURNKEY, JSON.stringify(turnkey)); } catch (e) {}
+}
+
+function saveConsult() {
+  try { localStorage.setItem(KEY_CONSULT, JSON.stringify(consult)); } catch (e) {}
+}
+
+function selectedPartnerNames() {
+  return PARTNERS.filter(function (p) { return partnerSel[p.k]; }).map(function (p) { return p.ico + ' ' + p.name; });
+}
+
+function renderPartners() {
+  $('ptGrid').innerHTML = PARTNERS.map(function (p) {
+    var on = !!partnerSel[p.k];
+    return '<button class="pt-card' + (on ? ' active' : '') + '" type="button" data-partner="' + p.k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+      '<span class="pt-head"><span class="pt-ico">' + p.ico + '</span><span class="pt-name">' + p.name + '</span><span class="pt-tick">✓</span></span>' +
+      '<span class="pt-desc">' + p.desc + '</span>' +
+      '<span class="pt-tags">' + p.tags.map(function (t) { return '<span class="pt-tag">' + t + '</span>'; }).join('') + '</span>' +
+      '</button>';
+  }).join('');
+
+  var n = Object.keys(partnerSel).length;
+  $('ptCount').textContent = n;
+  $('ptFlow').textContent = n >= 3
+    ? '· 부동산 → 건축사 → 인테리어 → 턴키 순서로 진행하면 안전해요'
+    : '· 숙소 가능 부동산부터 확인하면 인허가 리스크를 먼저 걸러낼 수 있어요';
+  renderConsultAttach();
+}
+
+function renderBudgetChips() {
+  $('cfBudget').innerHTML = BUDGETS.map(function (b) {
+    var on = consult.budget === b;
+    return '<button class="chip' + (on ? ' active' : '') + '" type="button" data-budget="' + b + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + b + '</button>';
+  }).join('');
+}
+
+function syncTurnkeyFields() {
+  if (document.activeElement !== $('tkCost')) $('tkCost').value = turnkey.cost;
+  $('tkCostRange').value = Math.min(100000000, Math.max(10000000, turnkey.cost));
+  if (document.activeElement !== $('tkMisc')) $('tkMisc').value = turnkey.misc;
+}
+
+function renderTurnkey() {
+  var fee = tkFeeOf(turnkey.mode, turnkey.cost);
+  var per = fee - turnkey.misc;
+  var monthly = per * turnkey.cases;
+  var eff = turnkey.cost > 0 ? (fee / turnkey.cost) * 100 : 0;
+
+  Array.prototype.forEach.call(document.querySelectorAll('#tkCostChips .chip'), function (c) {
+    c.classList.toggle('active', Number(c.dataset.cost) === turnkey.cost);
+  });
+
+  $('tkModes').innerHTML = TK_MODES.map(function (m) {
+    var f = tkFeeOf(m.k, turnkey.cost);
+    var sub = (m.k === 'flat300' || m.k === 'flat500') ? '공사비와 무관' : '지금 ' + fmtShort(f);
+    var on = turnkey.mode === m.k;
+    return '<button class="tk-opt' + (on ? ' active' : '') + '" type="button" data-mode="' + m.k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + m.label + '<small>' + sub + '</small></button>';
+  }).join('');
+
+  $('tkCases').innerHTML = [1, 2, 3].map(function (n) {
+    var on = turnkey.cases === n;
+    return '<button class="tk-opt' + (on ? ' active' : '') + '" type="button" data-cases="' + n + '" aria-pressed="' + (on ? 'true' : 'false') + '">월 ' + n + '건<small>순수익 ' + fmtShort(per * n) + '</small></button>';
+  }).join('');
+
+  var rows = [
+    { k: '건당 수수료 (받는 돈)', v: fmtWon(fee), hi: true },
+    { k: '건당 실비 (내는 돈)', v: '−' + fmtWon(turnkey.misc) },
+    { k: '건당 순수익', v: fmtWon(per), hi: true },
+    { k: '실효 수수료율 (발주처 부담)', v: eff.toFixed(1) + '%' }
+  ];
+  $('tkRows').innerHTML = rows.map(function (row) {
+    return '<div class="mk-apply-row' + (row.hi ? ' hi' : '') + '"><span>' + row.k + '</span><b>' + row.v + '</b></div>';
+  }).join('');
+
+  var big = $('tkMonthly');
+  big.textContent = fmtWon(monthly);
+  big.className = 'tk-big ' + (monthly >= 0 ? 'pos' : 'neg');
+  $('tkBigSub').textContent = '건당 ' + fmtShort(per) + ' × 월 ' + turnkey.cases + '건 · 연 ' + fmtShort(monthly * 12);
+
+  var body = TK_MODES.map(function (m) {
+    var f = tkFeeOf(m.k, turnkey.cost);
+    var p = f - turnkey.misc;
+    var r = turnkey.cost > 0 ? (f / turnkey.cost) * 100 : 0;
+    return '<tr' + (m.k === turnkey.mode ? ' class="cur"' : '') + '>' +
+      '<td>' + m.label + '</td>' +
+      '<td class="r">' + fmtShort(f) + '</td>' +
+      '<td class="r">' + r.toFixed(1) + '%</td>' +
+      '<td class="r">' + fmtShort(p * turnkey.cases) + '</td>' +
+      '</tr>';
+  }).join('');
+  $('tkTable').innerHTML = '<thead><tr><th>방식</th><th class="r">건당</th><th class="r">실효율</th><th class="r">월 ' + turnkey.cases + '건</th></tr></thead><tbody>' + body + '</tbody>';
+
+  var maxFee = Math.max.apply(null, TK_MODES.map(function (m) { return tkFeeOf(m.k, turnkey.cost); }));
+  var ties = TK_MODES.filter(function (m) { return tkFeeOf(m.k, turnkey.cost) === maxFee; }).map(function (m) { return m.label; });
+  $('tkVerdict').textContent = '이 공사비(' + fmtShort(turnkey.cost) + ')에서 건당 수수료가 가장 큰 방식은 ' + ties.join(' = ') + ' · ' + fmtWon(maxFee) + '이에요.';
+}
+
+function renderConsultAttach() {
+  var el = $('cfAttach');
+  if (!el) return;
+  var s = readState();
+  var vatOn = $('vatToggle').checked;
+  var r = computeForOcc(s, s.occ, vatOn);
+  var lines = [];
+  lines.push('<li>마진 · <b>' + r.totalRooms + '실</b> · 평균 <b>' + fmtShort(r.weightedAdr) + '/박</b> · 가동률 <b>' + s.occ + '%</b> · 월 순수익 <b>' + fmtShort(r.net) + '</b></li>');
+  lines.push('<li>손익분기 <b>' + bepTextOf(bepPctFor(s, vatOn)) + '</b> · 인테리어 회수 <b>' + paybackTextOf(paybackMonths(r.net, s.setupCost)) + '</b>' + (vatOn ? ' · 부가세 반영' : '') + '</li>');
+  if (market) {
+    var mk = computeMarket();
+    var st = compStats();
+    var pr = posPrices(posOf(market.pos).adj);
+    lines.push('<li>상권 · <b>' + MARKET_AREAS[market.area].label + '</b> · 추천 가동률 <b>' + mk.occ + '%</b> (' + mk.low + '~' + mk.high + '%)</li>');
+    lines.push('<li>경쟁 <b>' + st.n + '곳</b> · 포지셔닝 ' + posOf(market.pos).label + ' · 평일 <b>' + (pr ? fmtShort(pr.wd) : '-') + '</b> · 주말 할증 <b>' + (st.uplift === null ? '-' : '+' + st.uplift + '%') + '</b></li>');
+  }
+  lines.push('<li>관심 제휴 · <b>' + (selectedPartnerNames().length ? selectedPartnerNames().join(' · ') : '아직 선택 없음') + '</b></li>');
+  el.innerHTML = lines.join('');
+}
+
+function stampNow() {
+  var d = new Date();
+  function p2(n) { return (n < 10 ? '0' : '') + n; }
+  return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
+}
+
+function consultText() {
+  var s = readState();
+  var vatOn = $('vatToggle').checked;
+  var r = computeForOcc(s, s.occ, vatOn);
+  var mk = market ? computeMarket() : null;
+  var st = market ? compStats() : null;
+  var pos = market ? posOf(market.pos) : null;
+  var pr = market ? posPrices(pos.adj) : null;
+  var L = [];
+
+  L.push('💼 숙소 창업 제휴·턴키 상담 요청서');
+  L.push('작성 ' + stampNow());
+  L.push('');
+  L.push('[희망 지역] ' + (consult.area || '-'));
+  L.push('[예산대] ' + (consult.budget || '-'));
+  L.push('[연락처] ' + (consult.contact || '-'));
+  L.push('[메모] ' + (consult.memo || '-'));
+  L.push('');
+  L.push('[관심 제휴]');
+  L.push(selectedPartnerNames().length ? selectedPartnerNames().map(function (n) { return '· ' + n; }).join('\n') : '· 아직 선택 없음');
+  L.push('');
+  L.push('[현재 마진 시뮬레이션]');
+  L.push('· ' + r.totalRooms + '실 · 평균 ' + won(r.weightedAdr) + '원/박 · 가동률 ' + s.occ + '% · 주말 +' + s.wkndBoost + '%');
+  L.push('· 월 매출 ' + won(r.gross) + '원 · 월 순수익 ' + (r.net >= 0 ? '+' : '') + won(r.net) + '원 (순수익률 ' + marginPct(r).toFixed(1) + '%)');
+  L.push('· 손익분기 가동률 ' + bepTextOf(bepPctFor(s, vatOn)) + ' · 인테리어 회수 ' + paybackTextOf(paybackMonths(r.net, s.setupCost)) + ' (인테리어 ' + won(s.setupCost) + '원)');
+  if (vatOn) L.push('· 부가세 10% 상당액 반영');
+  if (mk) {
+    L.push('');
+    L.push('[상권 분석]');
+    L.push('· ' + MARKET_AREAS[market.area].label + ' · ' + MWALK_LABEL[market.walk] + ' · ' + MCOND_LABEL[market.cond] + ' · ' + MDENS_LABEL[market.comp]);
+    L.push('· 추천 가동률 ' + mk.occ + '% (예상 ' + mk.low + '~' + mk.high + '%) · 핵심 타깃 ' + mk.target);
+    if (pr) L.push('· 포지셔닝 ' + pos.label + ' · 평일 ' + won(pr.wd) + '원' + (pr.we ? ' · 주말 ' + won(pr.we) + '원' : ''));
+    if (st && st.n) L.push('· 경쟁 숙소 ' + st.n + '곳 평균 평일 ' + won(Math.round(st.avgWd)) + '원 · 주말 할증 ' + (st.uplift === null ? '-' : '+' + st.uplift + '%'));
+  }
+  L.push('');
+  L.push('※ 숙소 창업 마진 시뮬레이터에서 자동 작성 · 값은 참고용 추정치입니다.');
+  if (CONSULT_LINK) L.push('상담 폼: ' + CONSULT_LINK);
+  return L.join('\n');
+}
+
+function initPartner() {
+  loadPartnerState();
+
+  $('tabPartner').addEventListener('click', function () { showTab('partner'); });
+
+  $('ptGrid').addEventListener('click', function (e) {
+    var card = e.target.closest ? e.target.closest('.pt-card') : null;
+    if (!card) return;
+    var k = card.dataset.partner;
+    if (partnerSel[k]) delete partnerSel[k];
+    else partnerSel[k] = true;
+    savePartners();
+    renderPartners();
+  });
+
+  $('ptClear').addEventListener('click', function () {
+    partnerSel = {};
+    savePartners();
+    renderPartners();
+  });
+
+  $('tkCostChips').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.chip') : null;
+    if (!b) return;
+    turnkey.cost = Number(b.dataset.cost) || 0;
+    syncTurnkeyFields();
+    saveTurnkey();
+    renderTurnkey();
+  });
+
+  $('tkCost').addEventListener('input', function () {
+    turnkey.cost = Math.max(0, Number($('tkCost').value) || 0);
+    $('tkCostRange').value = Math.min(100000000, Math.max(10000000, turnkey.cost || 10000000));
+    saveTurnkey();
+    renderTurnkey();
+  });
+
+  $('tkCostRange').addEventListener('input', function () {
+    turnkey.cost = Number($('tkCostRange').value) || 0;
+    $('tkCost').value = turnkey.cost;
+    saveTurnkey();
+    renderTurnkey();
+  });
+
+  $('tkMisc').addEventListener('input', function () {
+    turnkey.misc = Math.max(0, Number($('tkMisc').value) || 0);
+    saveTurnkey();
+    renderTurnkey();
+  });
+
+  $('tkModes').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.tk-opt') : null;
+    if (!b) return;
+    turnkey.mode = b.dataset.mode;
+    saveTurnkey();
+    renderTurnkey();
+  });
+
+  $('tkCases').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.tk-opt') : null;
+    if (!b) return;
+    turnkey.cases = Number(b.dataset.cases) || 1;
+    saveTurnkey();
+    renderTurnkey();
+  });
+
+  $('cfBudget').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.chip') : null;
+    if (!b) return;
+    consult.budget = b.dataset.budget;
+    saveConsult();
+    renderBudgetChips();
+    renderConsultAttach();
+  });
+
+  $('cfArea').addEventListener('input', function () { consult.area = $('cfArea').value; saveConsult(); });
+  $('cfContact').addEventListener('input', function () { consult.contact = $('cfContact').value; saveConsult(); });
+  $('cfMemo').addEventListener('input', function () { consult.memo = $('cfMemo').value; saveConsult(); });
+
+  $('copyConsultBtn').addEventListener('click', function () {
+    var text = consultText();
+    var btn = $('copyConsultBtn');
+    if (IS_MINIAPP) {
+      showManual(text, 'consultOut');
+      var ok = false;
+      try { ok = legacyCopy(text); } catch (e) { ok = false; }
+      toast(ok ? '상담 요청서를 복사했어요. 안 되면 아래 글을 길게 눌러 복사하세요.' : '아래 요청서를 길게 눌러 복사하세요.');
+      return;
+    }
+    copyText(text, btn, '상담 요청서를 복사했어요. 카톡에 붙여넣어 보세요.');
+  });
+
+  if (CONSULT_LINK) {
+    var a = $('consultLinkBtn');
+    a.href = CONSULT_LINK;
+    a.hidden = false;
+  }
+
+  $('cfArea').value = consult.area;
+  $('cfContact').value = consult.contact;
+  $('cfMemo').value = consult.memo;
+
+  syncTurnkeyFields();
+  renderBudgetChips();
+  renderPartners();
+  renderTurnkey();
+  renderConsultAttach();
+}
+
 /* ---------- presets / reset ---------- */
 
 function setPresetActive(name) {
@@ -2400,6 +3019,7 @@ $('bannerClose').addEventListener('click', function () { $('linkBanner').hidden 
   renderCompare();
 
   initMarket();
+  initPartner();
 })();
 </script>
 <script>
