@@ -738,7 +738,7 @@
 
         <div class="field">
           <div class="field-head">
-            <span class="field-label">월세</span>
+            <span class="field-label">월세·관리비</span>
             <span class="num-wrap"><input class="num-input" id="rent" type="number" step="100000" min="0"><span class="unit">원</span></span>
           </div>
           <input type="range" id="rentRange" min="0" max="15000000" step="100000">
@@ -746,15 +746,23 @@
 
         <div class="field">
           <div class="field-head">
-            <span class="field-label">관리비·공과금 <span class="field-sub">전기·수도·인터넷</span></span>
-            <span class="num-wrap"><input class="num-input" id="util" type="number" step="50000" min="0"><span class="unit">원</span></span>
+            <span class="field-label">공과금 <span class="field-sub">전기·가스·수도·인터넷</span></span>
+            <span class="num-wrap"><input class="num-input" id="util" type="number" step="10000" min="0"><span class="unit">원</span></span>
           </div>
-          <input type="range" id="utilRange" min="0" max="3000000" step="50000">
+          <input type="range" id="utilRange" min="0" max="3000000" step="10000">
         </div>
 
         <div class="field">
           <div class="field-head">
-            <span class="field-label">기타 고정비 <span class="field-sub">인건비·세무·마케팅</span></span>
+            <span class="field-label">인건비 <span class="field-sub">직원·청소 도우미 급여</span></span>
+            <span class="num-wrap"><input class="num-input" id="labor" type="number" step="100000" min="0"><span class="unit">원</span></span>
+          </div>
+          <input type="range" id="laborRange" min="0" max="10000000" step="100000">
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <span class="field-label">기타 고정비 <span class="field-sub">비품·세무·마케팅</span></span>
             <span class="num-wrap"><input class="num-input" id="otherFixed" type="number" step="50000" min="0"><span class="unit">원</span></span>
           </div>
         </div>
@@ -852,19 +860,19 @@ var PRESETS = {
       { name: '패밀리', count: 2, adr: 65000 }
     ],
     occ: 70, wkndBoost: 20, feeRate: 14,
-    rent: 3800000, util: 800000, otherFixed: 1200000,
+    rent: 3800000, util: 800000, labor: 900000, otherFixed: 300000,
     cleanFee: 10000, avgStay: 2.0, setupCost: 50000000, deposit: 50000000
   },
   airbnb1: {
     roomTypes: [{ name: '원룸·투룸', count: 1, adr: 110000 }],
     occ: 72, wkndBoost: 25, feeRate: 15,
-    rent: 1100000, util: 180000, otherFixed: 50000,
+    rent: 1100000, util: 180000, labor: 0, otherFixed: 50000,
     cleanFee: 35000, avgStay: 2.0, setupCost: 15000000, deposit: 15000000
   },
   airbnb_house: {
     roomTypes: [{ name: '독채', count: 1, adr: 240000 }],
     occ: 60, wkndBoost: 30, feeRate: 15,
-    rent: 2500000, util: 350000, otherFixed: 150000,
+    rent: 2500000, util: 350000, labor: 0, otherFixed: 150000,
     cleanFee: 70000, avgStay: 1.8, setupCost: 35000000, deposit: 30000000
   }
 };
@@ -872,10 +880,10 @@ var PRESETS = {
 var VAT_RATE = 0.1;
 var IS_MINIAPP = false; /* build:miniapp */
 var MAX_COMPARE = 4;
-var NUM_KEYS = ['occ', 'wkndBoost', 'feeRate', 'rent', 'util', 'otherFixed', 'cleanFee', 'avgStay', 'setupCost', 'deposit'];
+var NUM_KEYS = ['occ', 'wkndBoost', 'feeRate', 'rent', 'util', 'labor', 'otherFixed', 'cleanFee', 'avgStay', 'setupCost', 'deposit'];
 var RANGE_PAIRS = [
   ['occ', 'occRange'], ['wkndBoost', 'wkndRange'],
-  ['rent', 'rentRange'], ['util', 'utilRange'], ['setupCost', 'setupRange']
+  ['rent', 'rentRange'], ['util', 'utilRange'], ['labor', 'laborRange'], ['setupCost', 'setupRange']
 ];
 var KEY_CURRENT = 'stay_sim_current';
 var KEY_VAT = 'stay_sim_vat';
@@ -952,6 +960,8 @@ function normalizeState(raw) {
   if (!Array.isArray(s.roomTypes) || !s.roomTypes.length) {
     s.roomTypes = [{ name: '객실', count: 1, adr: 50000 }];
   }
+  /* 인건비 항목이 없던 시절의 저장값·공유 링크는 인건비 0으로 읽어 총액을 지킨다 */
+  if (raw.labor === undefined) s.labor = 0;
   s.roomTypes = s.roomTypes.map(function (r) {
     return { name: String(r.name || '객실'), count: Number(r.count) || 0, adr: Number(r.adr) || 0 };
   });
@@ -998,7 +1008,7 @@ function computeForOcc(rawState, occPct, vatOn) {
   var nights = totalRooms * 30 * ((Number(occPct) || 0) / 100);
   var stays = s.avgStay > 0 ? nights / s.avgStay : nights;
   var varCost = stays * s.cleanFee;
-  var fixed = s.rent + s.util + s.otherFixed;
+  var fixed = s.rent + s.util + s.labor + s.otherFixed;
   var totalCost = fixed + fee + varCost + vat;
   var net = gross - totalCost;
   return {
@@ -1024,7 +1034,7 @@ function bepPctFor(rawState, vatOn) {
   var fullFee = fullGross * (s.feeRate / 100);
   var fullVar = (s.avgStay > 0 ? (totalRooms * 30) / s.avgStay : totalRooms * 30) * s.cleanFee;
   var contrib = fullNetRevenue - fullFee - fullVar;
-  var fixed = s.rent + s.util + s.otherFixed;
+  var fixed = s.rent + s.util + s.labor + s.otherFixed;
   if (contrib <= 0) return null;
   return (fixed / contrib) * 100;
 }
@@ -1219,7 +1229,7 @@ function renderCompare() {
 
   if ($('cmpCurrent').checked) {
     var cur = readState();
-    cols.push({ name: '현재 시뮬레이션', state: cur, current: true });
+    cols.push({ name: '현재 입력값', state: cur, current: true });
   }
   list.forEach(function (item) {
     if (cmpSelected[item.key] && cols.length < MAX_COMPARE + 1) {
@@ -1250,12 +1260,14 @@ function renderCompare() {
     { label: '순수익률', get: function (c) { return marginPct(c.r).toFixed(1) + '%'; } },
     { label: '손익분기 가동률', get: function (c) { return bepTextOf(c.bep); } },
     { label: '인테리어 회수', get: function (c) { return paybackTextOf(c.pb); } },
-    { label: '월세', get: function (c) { return fmtShort(c.st.rent); } }
+    { label: '월세·관리비', get: function (c) { return fmtShort(c.st.rent); } },
+    { label: '공과금', get: function (c) { return fmtShort(c.st.util); } },
+    { label: '인건비', get: function (c) { return fmtShort(c.st.labor); } },
+    { label: '기타 고정비', get: function (c) { return fmtShort(c.st.otherFixed); } }
   ];
 
   var head = '<tr><th>지표</th>' + cols.map(function (c) {
-    return '<th class="r"><span class="col-name">' + String(c.name).replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>' +
-      (c.current ? '<span class="col-badge">저장 안 됨</span>' : '') + '</th>';
+    return '<th class="r"><span class="col-name">' + String(c.name).replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span></th>';
   }).join('') + '</tr>';
 
   var body = rows.map(function (row) {
@@ -1286,7 +1298,7 @@ function summaryText() {
   L.push('월 지출 ' + won(r.totalCost) + '원');
   L.push('  · 플랫폼 수수료 ' + won(r.fee) + '원 (' + s.feeRate + '%)');
   L.push('  · 청소·소모품 ' + won(r.varCost) + '원');
-  L.push('  · 고정비 ' + won(r.fixed) + '원 (월세 ' + won(s.rent) + ' · 관리비 ' + won(s.util) + ' · 기타 ' + won(s.otherFixed) + ')');
+  L.push('  · 고정비 ' + won(r.fixed) + '원 (월세·관리비 ' + won(s.rent) + ' · 공과금 ' + won(s.util) + ' · 인건비 ' + won(s.labor) + ' · 기타 ' + won(s.otherFixed) + ')');
   if (vatOn) L.push('  · 부가세 상당액 ' + won(r.vat) + '원 (공급가액 ' + won(r.netRevenue) + '원)');
   L.push('');
   L.push('월 순수익 ' + (r.net >= 0 ? '+' : '') + won(r.net) + '원');
@@ -1382,7 +1394,7 @@ function b64urlDecode(str) {
 function encodeState(s) {
   var compact = {
     v: 1, o: s.occ, w: s.wkndBoost, f: s.feeRate,
-    r: s.rent, u: s.util, x: s.otherFixed, c: s.cleanFee,
+    r: s.rent, u: s.util, l: s.labor, x: s.otherFixed, c: s.cleanFee,
     a: s.avgStay, i: s.setupCost, d: s.deposit,
     t: s.roomTypes.map(function (r) { return [r.name, r.count, r.adr]; })
   };
@@ -1398,6 +1410,7 @@ function decodeState(str) {
     feeRate: Number(c.f) || 0,
     rent: Number(c.r) || 0,
     util: Number(c.u) || 0,
+    labor: Number(c.l) || 0, /* l 없는 옛 링크 → 0 */
     otherFixed: Number(c.x) || 0,
     cleanFee: Number(c.c) || 0,
     avgStay: Number(c.a) || 1,
