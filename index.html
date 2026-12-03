@@ -1569,6 +1569,11 @@ var KEY_CURRENT = 'stay_sim_current';
 var KEY_VAT = 'stay_sim_vat';
 var KEY_PREFIX = 'stay_scn_';
 
+/* 상담 요청서에 연결할 실제 오픈채팅방·구글폼 주소를 여기에 넣으세요.
+   비워 두면 '상담 폼 열기' 버튼이 숨겨지고, 요청서 복사만 됩니다.
+   예: var CONSULT_LINK = 'https://open.kakao.com/o/abcd1234'; */
+var CONSULT_LINK = '';
+
 var roomTypes = [];
 var cmpSelected = {};
 var toastTimer = null;
@@ -2512,10 +2517,6 @@ function initMarket() {
 }
 
 /* ---------- 제휴·턴키 탭 ---------- */
-
-/* 실제 오픈채팅방·구글폼 주소를 넣으면 상담 폼 열기 버튼이 나타납니다.
-   예: var CONSULT_LINK = 'https://open.kakao.com/o/abcd1234'; */
-var CONSULT_LINK = '';
 
 var KEY_PARTNERS = 'stay_sim_partners';
 var KEY_TURNKEY = 'stay_sim_turnkey';
