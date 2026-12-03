@@ -15,6 +15,15 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="숙소 창업 마진 시뮬레이터">
 <meta name="twitter:description" content="객실 타입·가동률·비용을 넣으면 월 순수익과 회수기간이 바로 나옵니다.">
+<!-- pwa:web-only -->
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="숙소마진">
+<meta name="application-name" content="숙소마진">
+<!-- /pwa:web-only -->
 <style>
   :root {
     --bg: #f6f7f9;
@@ -1597,6 +1606,15 @@ $('bannerClose').addEventListener('click', function () { $('linkBanner').hidden 
   renderSaved();
   renderCompare();
 })();
+</script>
+<script>
+/* PWA: 웹으로 열렸을 때만 서비스 워커 등록 (미니앱 화면 안에서는 등록하지 않음) */
+if (IS_MINIAPP === false && 'serviceWorker' in navigator &&
+    (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () { /* 등록 실패는 조용히 무시 */ });
+  });
+}
 </script>
 </body>
 </html>

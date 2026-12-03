@@ -1,0 +1,36 @@
+{
+  "id": "/stay-margin/",
+  "name": "숙소 창업 마진 시뮬레이터",
+  "short_name": "숙소마진",
+  "description": "객실 타입·가동률·비용으로 월 순수익과 인테리어 회수기간을 바로 계산하는 숙소 창업 마진 시뮬레이터.",
+  "lang": "ko-KR",
+  "dir": "ltr",
+  "start_url": "/stay-margin/",
+  "scope": "/stay-margin/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "background_color": "#f6f7f9",
+  "theme_color": "#2563eb",
+  "categories": ["business", "finance", "productivity"],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
