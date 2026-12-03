@@ -739,9 +739,9 @@
         <div class="field">
           <div class="field-head">
             <span class="field-label">월세·관리비</span>
-            <span class="num-wrap"><input class="num-input" id="rent" type="number" step="100000" min="0"><span class="unit">원</span></span>
+            <span class="num-wrap"><input class="num-input" id="rent" type="number" step="10000" min="0"><span class="unit">원</span></span>
           </div>
-          <input type="range" id="rentRange" min="0" max="15000000" step="100000">
+          <input type="range" id="rentRange" min="0" max="15000000" step="10000">
         </div>
 
         <div class="field">
@@ -1434,7 +1434,9 @@ function sharedFromUrl() {
     var raw = q.get('s');
     if (!raw) return null;
     var st = decodeState(raw);
+    /* 링크에 vat 값이 있으면 보낸 사람의 설정을 그대로 따른다(0이면 꺼진 채로) */
     if (q.get('vat') === '1') $('vatToggle').checked = true;
+    else if (q.get('vat') === '0') $('vatToggle').checked = false;
     return st;
   } catch (e) {
     return null;
