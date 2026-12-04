@@ -901,6 +901,49 @@
   }
 
   /* ---------- partner tab ---------- */
+  /* 추천 매물 (제휴·턴키 탭 최상단) */
+  .deal-card {
+    position: relative;
+    background: linear-gradient(180deg, var(--accent-soft), rgba(0,0,0,0) 78%), var(--card);
+    border: 1px solid var(--accent);
+    border-radius: 16px;
+    padding: 15px 16px 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.1);
+    overflow: hidden;
+  }
+  .deal-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .deal-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    color: var(--accent);
+    background: var(--card);
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    padding: 4px 10px;
+  }
+  .deal-live { font-size: 11px; font-weight: 700; color: var(--green); }
+  .deal-title {
+    font-size: 17.5px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 10px 0 5px;
+    line-height: 1.35;
+  }
+  .deal-desc { font-size: 12.5px; color: var(--muted); line-height: 1.55; margin: 0 0 13px; }
+  .deal-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    text-decoration: none;
+    padding: 11px 14px;
+    font-size: 13.5px;
+  }
   .pt-intro { font-size: 12.5px; color: var(--muted); margin: -4px 0 12px; line-height: 1.55; }
   .pt-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
   @media (min-width: 620px) { .pt-grid { grid-template-columns: 1fr 1fr; } }
@@ -1408,6 +1451,16 @@
 
   <div id="panel-partner" role="tabpanel" aria-labelledby="tabPartner" hidden>
 
+    <div class="deal-card" id="dealCard">
+      <div class="deal-top">
+        <span class="deal-badge">🔥 추천 매물</span>
+        <span class="deal-live">● 현재 운영 중</span>
+      </div>
+      <div class="deal-title">가산디지털단지역 인근 · 9실</div>
+      <p class="deal-desc">현재 운영 중인 숙소 매물 · 상세 조건은 1:1 오픈채팅 문의</p>
+      <a class="btn deal-cta" href="https://open.kakao.com/o/silyyqQi" target="_blank" rel="noopener">💬 이 매물 인수 문의하기</a>
+    </div>
+
     <div class="card">
       <div class="card-title"><span>1. 창업 원스톱 제휴</span><span class="field-sub">복수 선택</span></div>
       <div class="pt-intro">매물부터 인허가·시공까지 한 번에 맡길 수 있게, 창업자에게 필요한 제휴를 묶어 드립니다. 고른 항목은 아래 상담 요청서에 자동으로 들어가요.</div>
@@ -1515,9 +1568,9 @@
 
       <div class="actions">
         <button class="btn btn-block" id="copyConsultBtn" type="button">📋 상담 요청서 복사</button>
-        <a class="btn btn-outline btn-block" id="consultLinkBtn" href="#" hidden target="_blank" rel="noopener">💬 상담 폼 열기</a>
+        <a class="btn btn-outline btn-block" id="consultLinkBtn" href="#" hidden target="_blank" rel="noopener">💬 오픈채팅 상담하기</a>
       </div>
-      <div class="hint">복사한 요청서를 카톡·문자로 보내면 상담이 시작돼요. 오픈채팅·구글폼 주소를 연결하면 이 화면에서 바로 접수됩니다.</div>
+      <div class="hint">복사한 요청서를 오픈채팅에 붙여넣으면 상담이 시작돼요. ‘오픈채팅 상담하기’를 누르면 1:1 채팅방이 열립니다.</div>
       <textarea class="manual-text" id="consultOut" hidden readonly aria-label="복사할 상담 요청서"></textarea>
     </div>
 
@@ -1572,7 +1625,7 @@ var KEY_PREFIX = 'stay_scn_';
 /* 상담 요청서에 연결할 실제 오픈채팅방·구글폼 주소를 여기에 넣으세요.
    비워 두면 '상담 폼 열기' 버튼이 숨겨지고, 요청서 복사만 됩니다.
    예: var CONSULT_LINK = 'https://open.kakao.com/o/abcd1234'; */
-var CONSULT_LINK = '';
+var CONSULT_LINK = 'https://open.kakao.com/o/silyyqQi';
 
 var roomTypes = [];
 var cmpSelected = {};
@@ -2754,7 +2807,7 @@ function consultText() {
   }
   L.push('');
   L.push('※ 숙소 창업 마진 시뮬레이터에서 자동 작성 · 값은 참고용 추정치입니다.');
-  if (CONSULT_LINK) L.push('상담 폼: ' + CONSULT_LINK);
+  if (CONSULT_LINK) L.push('오픈채팅 상담: ' + CONSULT_LINK);
   return L.join('\n');
 }
 

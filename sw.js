@@ -2,7 +2,7 @@
  * 전략: 앱 셸은 네트워크 우선(항상 최신), 실패하면 캐시 폴백 → 오프라인에서도 열림.
  * 범위: /stay-margin/ 아래 GET 요청만 다룬다.
  */
-var VERSION = 'v4-2026-12-03';
+var VERSION = 'v5-2026-12-04';
 var CACHE = 'stay-margin-' + VERSION;
 var SHELL = [
   './',
